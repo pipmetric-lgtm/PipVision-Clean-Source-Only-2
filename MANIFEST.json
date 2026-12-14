@@ -1,0 +1,130 @@
+{
+  "scope": "Clean initial HTML bundle; verify before edits",
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 57,
+      "sha256": "5a9d77049c766888a280f58b15c137f01d25df8eee28e5a00b1117c6745ce8aa"
+    },
+    {
+      "path": "01-Original-Source/pipmetric-pipvision-obsidian-official-defaults(3).html",
+      "size": 1658228,
+      "sha256": "21226fb4269386ed6742dbc33b960a31f28d0fa5736130dfb468ff3146292c27"
+    },
+    {
+      "path": "02-Roadmap/PipVision-Master-Roadmap.md",
+      "size": 38339,
+      "sha256": "d1bd7614704067e5a87a258e39360edbfbf3112f796598b0c872c6eb590ed7d2"
+    },
+    {
+      "path": "03-Visual-References/AQOno_5vqoS1_i_b_6L6DuMAE_ScWSL8HnahyUw9SjwEnYV3OMVwCbwz_UC454C.mp4",
+      "size": 2804166,
+      "sha256": "27a14a83aec8318b6d1112e3c6cf36a1872b7f551c9a22eb75917e6a0943e847"
+    },
+    {
+      "path": "03-Visual-References/User-Images/image(1).png",
+      "size": 2738,
+      "sha256": "b5dccc65df06b97176738b33ac99f5e2b56db640419e445ec9f3ac110fb68e39"
+    },
+    {
+      "path": "03-Visual-References/User-Images/image(2).png",
+      "size": 6136,
+      "sha256": "377ca9670a26bcf13c2f856b80ff815a56d2f1f08f4976ac2e900b82ecfb207a"
+    },
+    {
+      "path": "03-Visual-References/User-Images/image.png",
+      "size": 10967,
+      "sha256": "38062570f6dfcc094639a5dc321bfdc114320b2080f18eb1253e0625818151c6"
+    },
+    {
+      "path": "03-Visual-References/pv-close.jpg",
+      "size": 245549,
+      "sha256": "4af18c2cf165362821a899c4f6619de29387b61e0ace620ebc124f32dce1cced"
+    },
+    {
+      "path": "03-Visual-References/pv-contact.jpg",
+      "size": 97546,
+      "sha256": "a7f6e72c18f20937cc679d69214a02de4cdadbfb29447b528ad810d0555b6ce8"
+    },
+    {
+      "path": "03-Visual-References/pv-docked.png",
+      "size": 18850,
+      "sha256": "b30c61c6fa0f93f7dc2b6b22f82c263deec2e28eb81813f5d227551f658b6af0"
+    },
+    {
+      "path": "04-Live-Examples/PipVision-Live-Preview.html",
+      "size": 579868,
+      "sha256": "fb4b97ca7e55ca63c5973368869db41e90e579f7ae9c8766fc6f8485401b1a22"
+    },
+    {
+      "path": "04-Live-Examples/Procedural-Execution-Demo.html",
+      "size": 5897,
+      "sha256": "be193fb6de5b460fd2d7cdcb4e168bc07e82b57a3f2e21835cd45d0295045c4f"
+    },
+    {
+      "path": "04-Live-Examples/README.md",
+      "size": 611,
+      "sha256": "10ffd7605c6fd86a1d86903c0b31415983856c9714b67f26a6f6c7a3a3e11368"
+    },
+    {
+      "path": "05-Source-Audit-Reference/DRAWING-CATALOG.md",
+      "size": 5428,
+      "sha256": "dd718bec1292e1157db3fda9748cd192a00709837b9abe22a973e4d344ab02d0"
+    },
+    {
+      "path": "05-Source-Audit-Reference/README.md",
+      "size": 305,
+      "sha256": "e31f0a6fe4e36c17a84b10fc8282eff50689708877944fcb8820527a3c899c5f"
+    },
+    {
+      "path": "05-Source-Audit-Reference/TOOL-TRACE.md",
+      "size": 9362,
+      "sha256": "2dd362ff52ff0de3a1e575a378d0d0ff8f2386cf591ce6808d8a5ac3eafdcc4a"
+    },
+    {
+      "path": "05-Source-Audit-Reference/engine-matrix.json",
+      "size": 37156,
+      "sha256": "073f8c144ba215d5d6eb30a26a7e57c4376b6c3f85359af6377046a98b526a7b"
+    },
+    {
+      "path": "05-Source-Audit-Reference/script-inventory.json",
+      "size": 13099,
+      "sha256": "53cfce2df17178721ea1bd01ade776d43c28a76e6d4fe1c179e50a7bc65077ba"
+    },
+    {
+      "path": "05-Source-Audit-Reference/tool-trace.json",
+      "size": 44565,
+      "sha256": "f1d214e01b1a1300b23e665d126d7d0e1a180c020179d8b03eadb3bd95cf410b"
+    },
+    {
+      "path": "package-lock.json",
+      "size": 256,
+      "sha256": "e99603a4f37627a28a9651e0d7d9cb29b561285eb404ef7f08d03832f17b2128"
+    },
+    {
+      "path": "package.json",
+      "size": 282,
+      "sha256": "acf7d04c704768960b46eb62a8640cef8d07a19cfc15bee8f4332a0470bed069"
+    },
+    {
+      "path": "tools/serve.mjs",
+      "size": 2294,
+      "sha256": "09a1542169a44a7ac6aa74470f539601efff881112a7357a93cacff224626661"
+    },
+    {
+      "path": "tools/verify-bundle.mjs",
+      "size": 694,
+      "sha256": "f2b78c2fa908975cd68d457817ad814fc70b7bc567121d059eecd2464572fb0d"
+    },
+    {
+      "path": "verify_bundle.py",
+      "size": 465,
+      "sha256": "a2d2beaa65cf537e99ee6434496b728d3eb3a320881e41f2df025ad5da930a0a"
+    },
+    {
+      "path": "work/PipVision-Working.html",
+      "size": 1658228,
+      "sha256": "21226fb4269386ed6742dbc33b960a31f28d0fa5736130dfb468ff3146292c27"
+    }
+  ]
+}

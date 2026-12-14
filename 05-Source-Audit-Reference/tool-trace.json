@@ -1,0 +1,1959 @@
+[
+  {
+    "route": "chart.settingsUpdate",
+    "engine": "application-control",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Update bounded chart type, timeframe, quote side, indicators, display toggles, timezone, precision and chart colors on the active native chart.",
+    "args": {
+      "type": "optional supported chart type",
+      "minutes": "optional timeframe minutes",
+      "side": "optional ASK | BID",
+      "indicators": "optional array of supported indicator names",
+      "gridX": "optional boolean",
+      "gridY": "optional boolean",
+      "title": "optional boolean",
+      "values": "optional boolean",
+      "precision": "optional integer 0..8",
+      "timezone": "optional UTC | Exchange",
+      "bg": "optional #RRGGBB",
+      "up": "optional #RRGGBB",
+      "down": "optional #RRGGBB"
+    },
+    "source_lines": [
+      1483,
+      1569,
+      1615,
+      7970,
+      8228,
+      8924
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.hitTest",
+    "engine": "hit-testing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Hit-test rendered native candle body or wick using chart-local CSS pixel coordinates.",
+    "args": {
+      "x": "number CSS pixel",
+      "y": "number CSS pixel"
+    },
+    "source_lines": [
+      1483,
+      1564,
+      1613,
+      7970,
+      8228,
+      8982
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.spatial",
+    "engine": "spatial",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read rendered native candle body and wick geometry at an exact timestamp.",
+    "args": {
+      "time": "ISO UTC timestamp"
+    },
+    "source_lines": [
+      1483,
+      1565,
+      1614,
+      7970,
+      8228,
+      8983
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.objects",
+    "engine": "recognition",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read native drawing summaries and visible candle count. Not image recognition.",
+    "args": {},
+    "source_lines": [
+      1483,
+      1566,
+      7970,
+      8228,
+      8984
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.gestures",
+    "engine": "gesture",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read bounded native chart click, candle double-click, drag, wheel-zoom, long-press and two-pointer pinch events with tallies and dropped-event count.",
+    "args": {},
+    "source_lines": [
+      1483,
+      1567,
+      7970,
+      8228,
+      8985
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.settingsState",
+    "engine": "application-control",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read actual chart presentation settings, changed keys, settings panel state and replay flag. No mutation.",
+    "args": {},
+    "source_lines": [
+      1483,
+      1568,
+      7970,
+      8228,
+      8986
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "app.control",
+    "engine": "application-control",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Invoke allowlisted local application actions: openSettings, openModelSettings, closeDialog, focusMessage, layoutList, layoutSelect, scrollThreadEnd, connectionState.",
+    "args": {
+      "action": "one of the listed actions",
+      "layout": "integer layout id"
+    },
+    "source_lines": [
+      1483,
+      8889,
+      9048
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.routing",
+    "engine": "routing",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Report the actual model request route for this session: adapter mode, endpoint, model and per-round request trace. No automatic provider switching.",
+    "args": {},
+    "source_lines": [
+      1483,
+      8887,
+      8902,
+      9046
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.reasoning",
+    "engine": "reasoning",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "List provider-reported reasoning events recorded in the current run and persisted history. No private chain-of-thought.",
+    "args": {},
+    "source_lines": [
+      1483,
+      8888,
+      8902,
+      9047
+    ],
+    "tests": []
+  },
+  {
+    "route": "analysis.attention",
+    "engine": "attention",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Rank largest candle ranges as attention candidates.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1499,
+      1544,
+      8989,
+      9007
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.temporal",
+    "engine": "temporal",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Identify gaps in historical bar timestamps.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1500,
+      1545,
+      8990
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.volatility",
+    "engine": "volatility",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Calculate historical true range and log-return standard deviation.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1501,
+      1546,
+      8991
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.volume",
+    "engine": "volume",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Summarize quoted size, not traded volume.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1502,
+      1547,
+      8992
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.structure",
+    "engine": "market-structure",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Detect close breaks of confirmed swing levels; heuristic BOS/CHoCH.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1503,
+      1548,
+      8993
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.multiTimeframe",
+    "engine": "multi-timeframe",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Aggregate complete higher timeframe UTC buckets from native bars.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false",
+      "minutes": "integer target minutes 5..1440"
+    },
+    "source_lines": [
+      1484,
+      1504,
+      1525,
+      1549,
+      8994
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.session",
+    "engine": "trading-session",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Group historical candles into Asia/Tokyo, Europe/London and America/New_York local 08:00–17:00 windows; overlaps allowed.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1505,
+      1550,
+      8995
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.dataQuality",
+    "engine": "market-data",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Validate historical OHLC and report data provenance.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1506,
+      1545,
+      8996
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.strategy",
+    "engine": "strategy",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Run existing historical SMA crossover evaluation.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false",
+      "fast": "integer 2..80",
+      "slow": "integer 3..200",
+      "cost": "number nonnegative cost per side"
+    },
+    "source_lines": [
+      1484,
+      1507,
+      1526,
+      1551,
+      8997
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.coverage",
+    "engine": "confidence",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Report data completeness and timestamp gaps, not prediction confidence.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1484,
+      1508,
+      1545,
+      9001
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "agent.testing",
+    "engine": "testing",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Run the local acceptance suites against the actual runtime: chart, analysis, knowledge, events, agent, sdk and storage. Read-only; no generated code and no chart mutations.",
+    "args": {
+      "suite": "all | chart | analysis | knowledge | events | sdk | storage"
+    },
+    "source_lines": [
+      1484,
+      8884,
+      8902,
+      8978
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.reflect",
+    "engine": "reflection",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Review actual current-run outcomes and failures.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8862,
+      8963
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.dependencies",
+    "engine": "dependency",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Order a bounded dependency graph and derive its parallel levels, critical path and dependents.",
+    "args": {
+      "nodes": "array of {id,dependsOn: array of ids}"
+    },
+    "source_lines": [
+      1484,
+      8863,
+      8924,
+      8964,
+      9022,
+      9023,
+      9024
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.conversation",
+    "engine": "conversation",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Read current session message counts and attachment counts.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8864,
+      8965,
+      9025
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.extensions",
+    "engine": "extension",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Discover current registered tool and skill names.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8865,
+      8966,
+      9026
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.adapter",
+    "engine": "host-adapter",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Inspect the capability metadata of the chart adapter currently attached to this session.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8866,
+      8967,
+      9035
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.component",
+    "engine": "component",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Render existing validated interactive component.",
+    "args": {
+      "block": "object with type calculator, checklist, table, slider, tabs or progress"
+    },
+    "source_lines": [
+      1484,
+      8867,
+      9051
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.transactions",
+    "engine": "transaction",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "List current request checkpoint metadata, no mutation.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8868,
+      8968,
+      9027
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.resources",
+    "engine": "resource",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Measure elapsed time and browser heap estimate.",
+    "args": {},
+    "source_lines": [
+      1484,
+      8869,
+      9044
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.state",
+    "engine": "perception",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Chart, market and viewport state, drawing summaries",
+    "args": {},
+    "source_lines": [
+      1485,
+      1570,
+      1636,
+      7970,
+      8759,
+      8967,
+      8979
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.bars",
+    "engine": "reading",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read historical bars, optionally by quote side or visible viewport",
+    "args": {
+      "limit": "integer 1..500",
+      "offset": "nonnegative integer from end",
+      "side": "ASK | BID | active",
+      "visible": "boolean"
+    },
+    "source_lines": [
+      1485,
+      1571,
+      1604,
+      1611,
+      1636,
+      7970,
+      8759,
+      8976,
+      8980,
+      9042
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.inspect",
+    "engine": "reading",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Read candle at exact UTC timestamp and spatial coordinates",
+    "args": {
+      "time": "ISO UTC timestamp"
+    },
+    "source_lines": [
+      1485,
+      1572,
+      1614,
+      1636,
+      7970,
+      8759,
+      8981
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.events",
+    "engine": "events",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Bounded recent chart events",
+    "args": {
+      "after": "nonnegative sequence number"
+    },
+    "source_lines": [
+      1485,
+      1573,
+      1612,
+      1636,
+      7970
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.scan",
+    "engine": "scan",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Analyze actual candle data in the selected historical window. Read-only computation; no cursor motion or visible scan. Use cursor.sweep separately for an authorized visible scan.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1485,
+      1510,
+      1553,
+      8902
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "chart.focus",
+    "engine": "focus",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "cursor",
+    "description": "Focus independent agent cursor on exact historical candle.",
+    "args": {
+      "time": "ISO UTC timestamp"
+    },
+    "source_lines": [
+      1485,
+      1596,
+      1614,
+      7970,
+      8228,
+      8925
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.timeframe",
+    "engine": "interaction",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Change supported timeframe",
+    "args": {
+      "minutes": "integer"
+    },
+    "source_lines": [
+      1485,
+      1574,
+      1616,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.type",
+    "engine": "interaction",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Change supported chart type",
+    "args": {
+      "type": "string"
+    },
+    "source_lines": [
+      1485,
+      1575,
+      1617,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.quoteSide",
+    "engine": "interaction",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Select historical ASK or BID series",
+    "args": {
+      "side": "ASK | BID"
+    },
+    "source_lines": [
+      1485,
+      1576,
+      1618,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.indicators",
+    "engine": "interaction",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Set supported indicators",
+    "args": {
+      "names": "array of strings"
+    },
+    "source_lines": [
+      1485,
+      1577,
+      1619,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.zoom",
+    "engine": "motor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Zoom viewport",
+    "args": {
+      "factor": "number 0.5..2"
+    },
+    "source_lines": [
+      1485,
+      1578,
+      1620,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.pan",
+    "engine": "motor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Pan viewport",
+    "args": {
+      "steps": "number -3..3"
+    },
+    "source_lines": [
+      1485,
+      1579,
+      1621,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "chart.reset",
+    "engine": "motor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "control",
+    "description": "Reset viewport",
+    "args": {},
+    "source_lines": [
+      1485,
+      1580,
+      7970,
+      8228,
+      8759
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.catalog",
+    "engine": "integration",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Search the complete native drawing registry, including geometry, anchor semantics, limitations, and validated per-tool default settings.",
+    "args": {
+      "query": "optional tool name, geometry or setting search",
+      "tool": "optional exact native tool ID",
+      "limit": "integer 1..256, default 256",
+      "includeUnavailable": "boolean, default true"
+    },
+    "source_lines": [
+      1486,
+      1581,
+      1622,
+      7970,
+      8228,
+      8902
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "drawing.create",
+    "engine": "drawing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Create a native drawing using the active chart engine tool registry, exact anchor contract, and optional validated native settings.",
+    "args": {
+      "tool": "registered executable tool ID",
+      "anchors": "array matching the tool anchor contract",
+      "settings": "optional object of supported settings from drawing.catalog",
+      "height": "optional positive price distance; for rectangle with both anchors at one price, raises the second anchor to form a horizontal band"
+    },
+    "source_lines": [
+      1486,
+      1582,
+      1623,
+      7970,
+      8159,
+      8228,
+      8759,
+      8902,
+      8924,
+      8925,
+      9054
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.undo",
+    "engine": "drawing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Undo the latest native chart drawing operation; requires explicit approval",
+    "args": {},
+    "source_lines": [
+      1486,
+      1583,
+      7970,
+      8228,
+      8902,
+      9053
+    ],
+    "tests": [
+      {
+        "name": "native undo",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "route": "drawing.anchorEdit",
+    "engine": "drawing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Edit one anchor of an unlocked PipVision-owned drawing. Provide time or price or both; omitted coordinate is preserved. lastCandle:true extends to latest displayed candle.",
+    "args": {
+      "id": "string",
+      "index": "optional zero-based anchor index; defaults to the rightmost anchor for lastCandle, otherwise the first",
+      "time": "optional ISO UTC timestamp",
+      "price": "optional number",
+      "lastCandle": "optional boolean"
+    },
+    "source_lines": [
+      1486,
+      1584,
+      1624,
+      7970,
+      8228,
+      8902,
+      8924,
+      8925,
+      9054
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.style",
+    "engine": "drawing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Change color or line width of an unlocked drawing",
+    "args": {
+      "id": "string",
+      "color": "hex #RRGGBB",
+      "width": "number 0.5..5"
+    },
+    "source_lines": [
+      1486,
+      1585,
+      1625,
+      7970,
+      8228,
+      8759,
+      8902,
+      8925
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.material",
+    "engine": "material",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Compose a native SVG material from bounded gradients and optical layers on an unlocked drawing.",
+    "args": {
+      "id": "string",
+      "gradient": "array of 2..5 hex colors, e.g. [\"#2e86de\",\"#9bd1ff\",\"#2e86de\"]",
+      "angle": "number degrees -360..360",
+      "layers": "unique list of liquid-glass, frosted-glass, glass, reflection, refraction, specular, metallic, matte",
+      "intensity": "number 0.05..1"
+    },
+    "source_lines": [
+      1486,
+      1586,
+      1630,
+      7970,
+      8228,
+      8902,
+      8924,
+      8925
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.remove",
+    "engine": "drawing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Remove one unlocked drawing by ID",
+    "args": {
+      "id": "string"
+    },
+    "source_lines": [
+      1486,
+      1587,
+      1626,
+      7970,
+      8228,
+      8759,
+      8902,
+      8925,
+      9053
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.write",
+    "engine": "writing",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Create a native persistent text annotation at a historical candle and price.",
+    "args": {
+      "time": "ISO UTC timestamp",
+      "price": "number",
+      "text": "string",
+      "color": "string optional hex color",
+      "size": "integer optional 8..48"
+    },
+    "source_lines": [
+      1486,
+      1588,
+      1632,
+      7970,
+      8133,
+      8228,
+      8925,
+      9054
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.fvg",
+    "engine": "geometry",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Draw an actual confirmed three-candle FVG and its CE midpoint using native objects; exact candle timestamp required.",
+    "args": {
+      "time": "ISO UTC timestamp of third candle",
+      "extendBars": "integer optional 0..100",
+      "label": "boolean optional"
+    },
+    "source_lines": [
+      1486,
+      1589,
+      1633,
+      7970,
+      8128,
+      8228,
+      8925,
+      9054
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.compose",
+    "engine": "creative",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Atomically compose up to 8 native chart objects supported by the active drawing-tool registry with validated native settings.",
+    "args": {
+      "objects": "array of {tool, anchors, color?, text?, settings?}"
+    },
+    "source_lines": [
+      1486,
+      1590,
+      1628,
+      1634,
+      7970,
+      8228,
+      8924,
+      8925,
+      9054
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.animate",
+    "engine": "animation",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Progressively reveal a visible existing native drawing. Cancellable visual action; not a new object.",
+    "args": {
+      "id": "string",
+      "durationMs": "integer 150..2500"
+    },
+    "source_lines": [
+      1486,
+      1591,
+      1631,
+      7970,
+      8228,
+      8925,
+      9053
+    ],
+    "tests": []
+  },
+  {
+    "route": "drawing.verify",
+    "engine": "verification",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Verify existence and properties of one native drawing by ID.",
+    "args": {
+      "id": "string"
+    },
+    "source_lines": [
+      1486,
+      1592,
+      1626,
+      7970,
+      8228,
+      8902,
+      8925,
+      9054,
+      9055
+    ],
+    "tests": [
+      {
+        "name": "native persisted verification",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "route": "drawing.plan",
+    "engine": "planning",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Plan a drawing from explicit intent and actual chart data. Uses native tool names and geometry contracts, derives only supported anchors, and returns explicit infeasible results when intent, pivots, or chart evidence are insufficient. Read-only.",
+    "args": {
+      "intent": "string describing the requested drawing",
+      "limit": "integer 3..200 bars of context",
+      "tool": "optional exact native tool ID",
+      "anchors": "optional exact user-supplied anchors",
+      "settings": "optional validated native settings"
+    },
+    "source_lines": [
+      1486,
+      1593,
+      1627,
+      7970,
+      8228,
+      8902,
+      8924,
+      8925,
+      9055
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "drawing.sequence",
+    "engine": "animation",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "draw",
+    "description": "Compose up to 8 native objects with validated per-tool settings and reveal them progressively, one object at a time, with per-object verification; cancellable and undoable as one checkpoint.",
+    "args": {
+      "objects": "array of {tool, anchors, color?, text?, settings?}",
+      "durationMs": "integer 150..2500 per object"
+    },
+    "source_lines": [
+      1486,
+      1594,
+      1628,
+      7970,
+      8228,
+      8924,
+      8925,
+      9054
+    ],
+    "tests": [
+      {
+        "name": "native progressive two-object sequence",
+        "ok": true
+      },
+      {
+        "name": "abort rollback",
+        "ok": true
+      },
+      {
+        "name": "abort removes visual overlay",
+        "ok": true
+      },
+      {
+        "name": "native drawing with cursor denied",
+        "ok": true
+      },
+      {
+        "name": "draw permission revoked mid-animation",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "route": "cursor.sweep",
+    "engine": "scan",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "cursor",
+    "description": "Sweep the independent agent cursor across an actual candle range with a temporary scan band and return the measured extremes. Visual only; creates no drawing.",
+    "args": {
+      "from": "ISO UTC start timestamp",
+      "to": "ISO UTC end timestamp",
+      "steps": "integer 8..60",
+      "durationMs": "integer 200..4000 total sweep"
+    },
+    "source_lines": [
+      1486,
+      1595,
+      1629,
+      7970,
+      8228,
+      8902,
+      8925
+    ],
+    "tests": [
+      {
+        "name": "actual candle sweep",
+        "ok": true
+      },
+      {
+        "name": "scan cleanup",
+        "ok": true
+      },
+      {
+        "name": "bounded particles",
+        "ok": true
+      },
+      {
+        "name": "viewport change cancels sweep",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "route": "cursor.inspect",
+    "engine": "cursor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "cursor",
+    "description": "Show independent agent cursor on a real candle",
+    "args": {
+      "time": "ISO UTC timestamp"
+    },
+    "source_lines": [
+      1486,
+      1597,
+      1614,
+      7970,
+      8228,
+      8759,
+      8902,
+      8925
+    ],
+    "tests": [
+      {
+        "name": "focus first actual candle",
+        "ok": true
+      },
+      {
+        "name": "focus different target",
+        "ok": true
+      },
+      {
+        "name": "cursor permission denied",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "route": "cursor.clear",
+    "engine": "cursor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "cursor",
+    "description": "Hide independent cursor",
+    "args": {},
+    "source_lines": [
+      1486,
+      1598,
+      7970,
+      8228,
+      8759,
+      8902
+    ],
+    "tests": []
+  },
+  {
+    "route": "analysis.market",
+    "engine": "market",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Compute OHLC range, price change, ATR, and swing structure from chart candles.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1487,
+      1511,
+      1554,
+      8987
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.liquidity",
+    "engine": "liquidity",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Find swing and equal-level liquidity candidates; not confirmed resting orders.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false",
+      "tolerance": "number absolute price tolerance, default 0.5"
+    },
+    "source_lines": [
+      1487,
+      1512,
+      1524,
+      1556,
+      9000
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.patterns",
+    "engine": "pattern",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Find three-candle FVG and doji/engulfing candle patterns in historical OHLC.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1487,
+      1513,
+      1555,
+      8988
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.research",
+    "engine": "research",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Produce local historical data provenance and compare chronological halves. No web search.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false"
+    },
+    "source_lines": [
+      1487,
+      1514,
+      1557,
+      8999
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.backtest",
+    "engine": "backtest",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Historical long-only SMA crossover, signals at close, execution next open. Explicit cost in price units per side; no future information.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false",
+      "fast": "integer 2..80",
+      "slow": "integer 3..200",
+      "cost": "number nonnegative cost per side"
+    },
+    "source_lines": [
+      1487,
+      1515,
+      1526,
+      1551,
+      1559,
+      8998
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.monitor",
+    "engine": "monitor",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Check the latest historical candle in the requested window against a price threshold, once. Not live monitoring.",
+    "args": {
+      "limit": "integer 3..500, default 120",
+      "offset": "nonnegative integer, default 0",
+      "visible": "boolean, default false",
+      "price": "number threshold",
+      "condition": "above | below"
+    },
+    "source_lines": [
+      1487,
+      1516,
+      1527,
+      1558,
+      9004
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.risk",
+    "engine": "risk",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Hypothetical risk sizing. valuePerUnit is account currency P/L for one price unit per quantity unit.",
+    "args": {
+      "balance": "number",
+      "riskPercent": "number",
+      "entry": "number",
+      "stop": "number",
+      "target": "number",
+      "valuePerUnit": "number",
+      "quantityStep": "number"
+    },
+    "source_lines": [
+      1487,
+      1517,
+      1528,
+      1540,
+      9005
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.simulate",
+    "engine": "simulation",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Compute hypothetical long or short payoff for supplied exit prices, no real orders.",
+    "args": {
+      "entry": "number",
+      "side": "long | short",
+      "quantity": "number",
+      "valuePerUnit": "number",
+      "cost": "number total round trip account-currency cost",
+      "exits": "array of exit prices"
+    },
+    "source_lines": [
+      1487,
+      1518,
+      1529,
+      1541,
+      8924,
+      9006
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.calculate",
+    "engine": "calculation",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Bounded arithmetic sum/product/difference/ratio/mean.",
+    "args": {
+      "operation": "sum | product | difference | ratio | mean",
+      "values": "array of numbers"
+    },
+    "source_lines": [
+      1487,
+      1519,
+      1530,
+      1538,
+      8924,
+      9002
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "analysis.compare",
+    "engine": "decision",
+    "declared": true,
+    "layer": "sdk-runtime",
+    "permission": "read",
+    "description": "Rank explicitly supplied named numeric scores by min or max. Does not invent scores or make autonomous trades.",
+    "args": {
+      "options": "array of {label,score}",
+      "prefer": "min | max"
+    },
+    "source_lines": [
+      1487,
+      1520,
+      1531,
+      1539,
+      9003
+    ],
+    "tests": [
+      {
+        "name": "read-only invocation",
+        "ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "route": "agent.knowledge",
+    "engine": "knowledge",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Manage user-approved local knowledge: add pasted text, ingest a text file already attached to this conversation, search with local BM25 chunk retrieval, list, delete, stats. Additions and deletions require confirmation. No network or external service is accessed.",
+    "args": {
+      "action": "add | ingest | search | list | delete | stats",
+      "title": "string",
+      "source": "string",
+      "text": "string",
+      "query": "string",
+      "id": "string",
+      "index": "integer attachment position 1..20",
+      "limit": "integer 1..5"
+    },
+    "source_lines": [
+      1488,
+      8871,
+      8975,
+      9008,
+      9009,
+      9010,
+      9011,
+      9012,
+      9013,
+      9014
+    ],
+    "tests": []
+  },
+  {
+    "route": "analysis.economicEvents",
+    "engine": "economic-events",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Query the user-recorded local economic event registry: add, list, window, around (nearest chart candle alignment), delete, stats. No external calendar feed; every entry carries its own source.",
+    "args": {
+      "action": "add | list | window | around | delete | stats",
+      "id": "string",
+      "title": "string",
+      "region": "2..8 letter label",
+      "source": "string",
+      "at": "integer epoch milliseconds",
+      "value": "number",
+      "forecast": "number",
+      "previous": "number",
+      "note": "string",
+      "from": "integer epoch milliseconds",
+      "to": "integer epoch milliseconds",
+      "time": "integer epoch milliseconds",
+      "minutes": "integer 1..1440",
+      "limit": "integer 1..200"
+    },
+    "source_lines": [
+      1488,
+      8885,
+      8976,
+      9015,
+      9016,
+      9017,
+      9018,
+      9019,
+      9020,
+      9021,
+      9036
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.memorySearch",
+    "engine": "memory",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Search user-approved memory by literal case-insensitive substring. Empty query lists all approved notes.",
+    "args": {
+      "query": "string"
+    },
+    "source_lines": [
+      1488,
+      8872,
+      8969,
+      9029,
+      9030
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.storageCheck",
+    "engine": "persistence",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Commit current conversation and read it back to verify persistence.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8873,
+      8970,
+      9038
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.plan",
+    "engine": "planning",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Publish or update a concise task plan. Status is model-reported, not proof of execution.",
+    "args": {
+      "steps": "array of {title, status: pending|running|done|blocked}"
+    },
+    "source_lines": [
+      1488,
+      8874,
+      8902,
+      8924,
+      9050
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.ui",
+    "engine": "interactive",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Render safe interactive calculator, checklist, table, slider {min,max,value,step}, tabs {tabs:[{label,text}]}, or progress {value:0..100}. No code execution.",
+    "args": {
+      "block": "object with type calculator, checklist, table, slider, tabs or progress"
+    },
+    "source_lines": [
+      1488,
+      8875,
+      9051
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.memory",
+    "engine": "memory",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Propose a durable memory note for user approval. Never store credentials.",
+    "args": {
+      "text": "string"
+    },
+    "source_lines": [
+      1488,
+      8876,
+      9052
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.discover",
+    "engine": "integration",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Inventory registered tools, their permissions and arguments, plus the skills selected for this request.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8877,
+      8902,
+      8971,
+      9033
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.engines",
+    "engine": "integration",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Discover actual engine registry, scope, limitations, and permitted tools.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8878,
+      8902,
+      8972,
+      9034
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.intent",
+    "engine": "intent",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Return the explicit user request, selected mode and chart context selection; no inferred intent.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8879,
+      8973,
+      9032
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.task",
+    "engine": "task",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Inspect actual current-run tool outcomes and separately model-reported plan.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8880,
+      8974,
+      9031
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.diagnostics",
+    "engine": "diagnostics",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Inspect recorded failures from current request and existing SDK audit.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8881,
+      9043
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.performance",
+    "engine": "performance",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Measure current request and recorded tool durations, no invented resource stats.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8882,
+      9028,
+      9044
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.learn",
+    "engine": "learning",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Propose a durable lesson based on a failed tool in this run. User approval required.",
+    "args": {
+      "event": "integer execution entry index",
+      "lesson": "string"
+    },
+    "source_lines": [
+      1488,
+      8883,
+      9049
+    ],
+    "tests": []
+  },
+  {
+    "route": "agent.checkConnection",
+    "engine": "auth",
+    "declared": true,
+    "layer": "composer-local",
+    "permission": "local",
+    "description": "Read selected provider connection status and whether inference succeeded in this session. No tokens returned.",
+    "args": {},
+    "source_lines": [
+      1488,
+      8886,
+      9045
+    ],
+    "tests": []
+  }
+]

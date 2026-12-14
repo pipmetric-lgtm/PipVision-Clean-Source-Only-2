@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "reasoning",
+    "name": "Reasoning Engine",
+    "action": "Thinking",
+    "icon": "brain",
+    "status": "ready",
+    "scope": "Provider-reported reasoning events with agent.reasoning read-back of the current run and persisted history; no private reasoning transcript.",
+    "routes": [
+      "agent.reasoning"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "scan",
+    "name": "Scanning Engine",
+    "action": "Scanning chart",
+    "icon": "scan",
+    "status": "ready",
+    "scope": "Reads and scans authorized historical candles.",
+    "routes": [
+      "chart.scan",
+      "cursor.sweep"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 2,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "reading",
+    "name": "Reading Engine",
+    "action": "Reading candles",
+    "icon": "candles",
+    "status": "ready",
+    "scope": "Reads actual native chart candles.",
+    "routes": [
+      "chart.bars",
+      "chart.inspect"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 2,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor Engine",
+    "action": "Moving cursor",
+    "icon": "cursor",
+    "status": "ready",
+    "scope": "Independent cursor on exact native candle.",
+    "routes": [
+      "cursor.inspect",
+      "cursor.clear"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "drawing",
+    "name": "Drawing Engine",
+    "action": "Drawing on chart",
+    "icon": "draw",
+    "status": "ready",
+    "scope": "Registered native drawings; mutations require the chart-agent drawing permission, while undo requires explicit approval.",
+    "routes": [
+      "drawing.create",
+      "drawing.undo",
+      "drawing.anchorEdit",
+      "drawing.style",
+      "drawing.remove"
+    ],
+    "route_count": 5,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "writing",
+    "name": "Writing Engine",
+    "action": "Writing on chart",
+    "icon": "type",
+    "status": "ready",
+    "scope": "Native persistent text annotations.",
+    "routes": [
+      "drawing.write"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "material",
+    "name": "Material Engine",
+    "action": "Applying style",
+    "icon": "layers",
+    "status": "ready",
+    "scope": "Native SVG material composition supports bounded gradients and optical effect layers on existing drawings.",
+    "routes": [
+      "drawing.material"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "animation",
+    "name": "Animation Engine",
+    "action": "Animating drawing",
+    "icon": "spark",
+    "status": "ready",
+    "scope": "Cancellable progressive reveal of an actual visible native drawing.",
+    "routes": [
+      "drawing.animate",
+      "drawing.sequence"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "memory",
+    "name": "Memory Engine",
+    "action": "Accessing memory",
+    "icon": "memory",
+    "status": "ready",
+    "scope": "User-managed notes with lexical ranking, capacity counters and IndexedDB durability.",
+    "routes": [
+      "agent.memorySearch",
+      "agent.memory"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "planning",
+    "name": "Planning Engine",
+    "action": "Updating plan",
+    "icon": "plan",
+    "status": "ready",
+    "scope": "Validated model-reported task plan; not execution proof.",
+    "routes": [
+      "drawing.plan",
+      "agent.plan"
+    ],
+    "route_count": 2,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "tool",
+    "name": "Tool Engine",
+    "action": "Running tool",
+    "icon": "tool",
+    "status": "ready",
+    "scope": "Existing SDK permission dispatcher.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "verification",
+    "name": "Verification Engine",
+    "action": "Verifying result",
+    "icon": "shield",
+    "status": "ready",
+    "scope": "Native drawing existence and properties verification.",
+    "routes": [
+      "drawing.verify"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "interactive",
+    "name": "Interactive UI Engine",
+    "action": "Building interface",
+    "icon": "layout",
+    "status": "ready",
+    "scope": "Safe existing blocks: calculators, tables, checklists and supported response components.",
+    "routes": [
+      "agent.ui"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "recovery",
+    "name": "Recovery Engine",
+    "action": "Resuming task",
+    "icon": "refresh",
+    "status": "ready",
+    "scope": "Explicit continuation plus corrupt-state salvage, quarantine metadata and storage-failure surfacing; no unsafe automatic replay.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "orchestration",
+    "name": "Orchestration Engine",
+    "action": "Processing request",
+    "icon": "workflow",
+    "status": "ready",
+    "scope": "Single agent dispatch and bounded tool batches.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "intent",
+    "name": "Intent Engine",
+    "action": "Reading request context",
+    "icon": "target",
+    "status": "ready",
+    "scope": "Explicit request, selected mode, chart selection, attachments and skills, plus lexical tool-name candidates for the message; semantic interpretation stays with the model.",
+    "routes": [
+      "agent.intent"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "decision",
+    "name": "Decision Engine",
+    "action": "Comparing options",
+    "icon": "branch",
+    "status": "ready",
+    "scope": "Deterministic comparison of user/model-provided numerical options, not autonomous trade advice.",
+    "routes": [
+      "analysis.compare"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "context",
+    "name": "Context Engine",
+    "action": "Preparing context",
+    "icon": "context",
+    "status": "ready",
+    "scope": "Native chart context and bounded conversation window.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "learning",
+    "name": "Learning Engine",
+    "action": "Saving approved lesson",
+    "icon": "brain",
+    "status": "ready",
+    "scope": "Approved, deduplicated lessons linked to a recorded failure; no model retraining.",
+    "routes": [
+      "agent.learn"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "task",
+    "name": "Task Engine",
+    "action": "Checking task progress",
+    "icon": "plan",
+    "status": "ready",
+    "scope": "Reads actual execution outcomes separately from declared plan.",
+    "routes": [
+      "agent.task"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "research",
+    "name": "Research Engine",
+    "action": "Researching chart history",
+    "icon": "search",
+    "status": "ready",
+    "scope": "Two-period OHLC comparison with explicit deltas and volatility ratio; no external connector.",
+    "routes": [
+      "analysis.research"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "perception",
+    "name": "Perception Engine",
+    "action": "Inspecting chart state",
+    "icon": "eye",
+    "status": "ready",
+    "scope": "Native chart state and viewport.",
+    "routes": [
+      "chart.state"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "motor",
+    "name": "Motor Engine",
+    "action": "Controlling chart",
+    "icon": "hand",
+    "status": "ready",
+    "scope": "Native cursor/viewport interactions.",
+    "routes": [
+      "chart.zoom",
+      "chart.pan",
+      "chart.reset"
+    ],
+    "route_count": 3,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "geometry",
+    "name": "Geometry Engine",
+    "action": "Building geometry",
+    "icon": "geometry",
+    "status": "ready",
+    "scope": "Native geometry and FVG compound drawing.",
+    "routes": [
+      "drawing.fvg"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "creative",
+    "name": "Creative Engine",
+    "action": "Composing objects",
+    "icon": "palette",
+    "status": "ready",
+    "scope": "Native compound geometry and text through approved drawing tools; no unconstrained generation.",
+    "routes": [
+      "drawing.compose"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "focus",
+    "name": "Focus Engine",
+    "action": "Focusing on candle",
+    "icon": "target",
+    "status": "ready",
+    "scope": "Uses independent cursor and actual candle coordinates.",
+    "routes": [
+      "chart.focus"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "vision",
+    "name": "Vision Engine",
+    "action": "Inspecting visual input",
+    "icon": "eye",
+    "status": "ready",
+    "scope": "Raster image attachments forwarded to the selected vision-capable provider with recorded vision engine events; video and semantic inference require live provider verification.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "interaction",
+    "name": "Interaction Engine",
+    "action": "Changing chart",
+    "icon": "hand",
+    "status": "ready",
+    "scope": "Permission-scoped native chart controls.",
+    "routes": [
+      "chart.timeframe",
+      "chart.type",
+      "chart.quoteSide",
+      "chart.indicators"
+    ],
+    "route_count": 4,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "market",
+    "name": "Market Analysis Engine",
+    "action": "Analyzing market structure",
+    "icon": "market",
+    "status": "ready",
+    "scope": "Deterministic OHLC statistics and swing structure on historical data.",
+    "routes": [
+      "analysis.market"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "liquidity",
+    "name": "Liquidity Engine",
+    "action": "Locating price-level candidates",
+    "icon": "waves",
+    "status": "ready",
+    "scope": "Clustered equal-level swing proxies with touch counts; cannot see real resting orders.",
+    "routes": [
+      "analysis.liquidity"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "pattern",
+    "name": "Pattern Engine",
+    "action": "Detecting price patterns",
+    "icon": "candles",
+    "status": "ready",
+    "scope": "Three-candle FVG and candle patterns on actual data.",
+    "routes": [
+      "analysis.patterns"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "calculation",
+    "name": "Calculation Engine",
+    "action": "Calculating values",
+    "icon": "calc",
+    "status": "ready",
+    "scope": "Validated bounded arithmetic.",
+    "routes": [
+      "analysis.calculate"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "risk",
+    "name": "Risk Engine",
+    "action": "Calculating risk",
+    "icon": "shield",
+    "status": "ready",
+    "scope": "Hypothetical position sizing with explicit value-per-price-unit assumptions.",
+    "routes": [
+      "analysis.risk"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "backtest",
+    "name": "Backtesting Engine",
+    "action": "Running historical test",
+    "icon": "history",
+    "status": "ready",
+    "scope": "One bounded SMA strategy, next-bar execution, explicit costs.",
+    "routes": [
+      "analysis.backtest"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "monitor",
+    "name": "Monitoring Engine",
+    "action": "Checking market condition",
+    "icon": "bell",
+    "status": "ready",
+    "scope": "One-shot condition evaluation with hit share, streaks and crossings; no live feed or background watch.",
+    "routes": [
+      "analysis.monitor"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "simulation",
+    "name": "Simulation Engine",
+    "action": "Simulating scenario",
+    "icon": "flask",
+    "status": "ready",
+    "scope": "Hypothetical payoff scenarios; no order execution.",
+    "routes": [
+      "analysis.simulate"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "integration",
+    "name": "Integration Engine",
+    "action": "Discovering integrations",
+    "icon": "plug",
+    "status": "ready",
+    "scope": "Registered tools with permission class and declared arguments, selected text skills, engine route counts and the single in-page transport; no plugin or remote transport is opened.",
+    "routes": [
+      "drawing.catalog",
+      "agent.discover",
+      "agent.engines"
+    ],
+    "route_count": 3,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "security",
+    "name": "Security Engine",
+    "action": "Checking permission",
+    "icon": "lock",
+    "status": "ready",
+    "scope": "Actual runtime authorization and operation preview.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "auth",
+    "name": "Authentication Engine",
+    "action": "Checking connection",
+    "icon": "key",
+    "status": "ready",
+    "scope": "Official Sign in with ChatGPT PKCE flow through the local bridge plus API-key adapters, with agent.checkConnection read-back; live account entitlement requires user credentials.",
+    "routes": [
+      "agent.checkConnection"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "persistence",
+    "name": "Persistence Engine",
+    "action": "Saving local state",
+    "icon": "memory",
+    "status": "ready",
+    "scope": "Commit plus read-back verification of the IndexedDB stores and native drawing state.",
+    "routes": [
+      "agent.storageCheck"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "performance",
+    "name": "Performance Engine",
+    "action": "Measuring execution",
+    "icon": "activity",
+    "status": "ready",
+    "scope": "Measured request/tool durations and browser timing samples.",
+    "routes": [
+      "agent.performance"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "diagnostics",
+    "name": "Diagnostics Engine",
+    "action": "Inspecting errors",
+    "icon": "bug",
+    "status": "ready",
+    "scope": "Returns recorded tool failures and current execution outcomes.",
+    "routes": [
+      "agent.diagnostics"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "events",
+    "name": "Event Engine",
+    "action": "Reading chart events",
+    "icon": "radio",
+    "status": "ready",
+    "scope": "Actual SDK event history and timeline dispatch.",
+    "routes": [
+      "chart.events"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "routing",
+    "name": "Model Routing Engine",
+    "action": "Routing model request",
+    "icon": "branch",
+    "status": "ready",
+    "scope": "Selected provider route with agent.routing per-request endpoint, model and round trace read-back; no automatic provider switching.",
+    "routes": [
+      "agent.routing"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "checkpoint",
+    "name": "Checkpoint Engine",
+    "action": "Creating checkpoint",
+    "icon": "history",
+    "status": "ready",
+    "scope": "Native single-chart mutation snapshots when supported.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "preview",
+    "name": "Execution Preview Engine",
+    "action": "Awaiting confirmation",
+    "icon": "eye",
+    "status": "ready",
+    "scope": "Actual mutation confirmation; no execution before approval.",
+    "routes": [],
+    "route_count": 0,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "hit-testing",
+    "name": "Hit Testing Engine",
+    "action": "Testing candle geometry",
+    "icon": "target",
+    "status": "ready",
+    "scope": "Hit testing rendered native candle body or wick for candle chart types.",
+    "routes": [
+      "chart.hitTest"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "spatial",
+    "name": "Spatial Awareness Engine",
+    "action": "Mapping viewport",
+    "icon": "scan",
+    "status": "ready",
+    "scope": "Native candle geometry mapped through the live viewport transform.",
+    "routes": [
+      "chart.spatial"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "gesture",
+    "name": "Gesture Engine",
+    "action": "Handling gestures",
+    "icon": "hand",
+    "status": "ready",
+    "scope": "Native pointer listeners recognize click, candle double-click, drag, wheel, long-press and two-pointer pinch with event history tallies; no general gesture system.",
+    "routes": [
+      "chart.gestures"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "attention",
+    "name": "Attention Engine",
+    "action": "Ranking candle signals",
+    "icon": "target",
+    "status": "ready",
+    "scope": "Five weighted local candle signals scored over the returned window; no prediction.",
+    "routes": [
+      "analysis.attention"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "recognition",
+    "name": "Object Recognition Engine",
+    "action": "Identifying chart objects",
+    "icon": "eye",
+    "status": "ready",
+    "scope": "Native chart object metadata from the local scene graph; no pixel image recognition.",
+    "routes": [
+      "chart.objects"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "application-control",
+    "name": "Application Control Engine",
+    "action": "Controlling application",
+    "icon": "hand",
+    "status": "ready",
+    "scope": "Native Symbol settings double-click plus allowlisted app.control actions for panels, dialogs, layouts, focus and connection state; no generic application mutation.",
+    "routes": [
+      "chart.settingsUpdate",
+      "chart.settingsState",
+      "app.control"
+    ],
+    "route_count": 3,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "reflection",
+    "name": "Reflection Engine",
+    "action": "Reviewing outcomes",
+    "icon": "brain",
+    "status": "ready",
+    "scope": "Counts the tool outcomes recorded in this request, including repeated failures; no semantic verification.",
+    "routes": [
+      "agent.reflect"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "dependency",
+    "name": "Dependency Engine",
+    "action": "Resolving dependencies",
+    "icon": "workflow",
+    "status": "ready",
+    "scope": "Validated ordering, parallel levels, critical path and dependents; not a scheduler.",
+    "routes": [
+      "agent.dependencies"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "confidence",
+    "name": "Confidence Engine",
+    "action": "Checking evidence coverage",
+    "icon": "shield",
+    "status": "ready",
+    "scope": "Local candle coverage ratio and gap accounting; not calibrated prediction confidence.",
+    "routes": [
+      "analysis.coverage"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "knowledge",
+    "name": "Knowledge Engine",
+    "action": "Retrieving knowledge",
+    "icon": "memory",
+    "status": "ready",
+    "scope": "User-approved local documents and local text files; chunked BM25 ranking, digest dedupe, no remote source.",
+    "routes": [
+      "agent.knowledge"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "temporal",
+    "name": "Temporal Engine",
+    "action": "Checking time intervals",
+    "icon": "history",
+    "status": "ready",
+    "scope": "Timestamp order, interval spacing, gap scaling and duplicate stamps over local candles.",
+    "routes": [
+      "analysis.temporal"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "conversation",
+    "name": "Conversation Engine",
+    "action": "Inspecting conversation",
+    "icon": "context",
+    "status": "ready",
+    "scope": "Counters for the context actually sent plus local store totals; no user inference.",
+    "routes": [
+      "agent.conversation"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "market-structure",
+    "name": "Market Structure Engine",
+    "action": "Detecting structural breaks",
+    "icon": "market",
+    "status": "ready",
+    "scope": "Confirmed 3-bar swings with close-based BOS/CHoCH counts and swing pattern.",
+    "routes": [
+      "analysis.structure"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "multi-timeframe",
+    "name": "Multi-Timeframe Engine",
+    "action": "Aggregating historical bars",
+    "icon": "layers",
+    "status": "ready",
+    "scope": "Complete higher timeframe buckets built from native bars; incomplete buckets are counted and excluded.",
+    "routes": [
+      "analysis.multiTimeframe"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "volatility",
+    "name": "Volatility Engine",
+    "action": "Calculating volatility",
+    "icon": "activity",
+    "status": "ready",
+    "scope": "Historical ATR, log-return deviation, return percentiles and worst close drawdown.",
+    "routes": [
+      "analysis.volatility"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "volume",
+    "name": "Volume Engine",
+    "action": "Analyzing quoted size",
+    "icon": "market",
+    "status": "ready",
+    "scope": "Quoted-size sum, median, extremes and up-bar share; not executed trade volume.",
+    "routes": [
+      "analysis.volume"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "trading-session",
+    "name": "Trading Session Engine",
+    "action": "Grouping trading sessions",
+    "icon": "history",
+    "status": "ready",
+    "scope": "Per-zone clock windows with measured overlap and unclassified coverage; not an exchange holiday calendar.",
+    "routes": [
+      "analysis.session"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "economic-events",
+    "name": "Economic Events Engine",
+    "action": "Checking economic events",
+    "icon": "search",
+    "status": "ready",
+    "scope": "User-recorded local registry with per-event source and candle alignment; no external calendar feed.",
+    "routes": [
+      "analysis.economicEvents"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "strategy",
+    "name": "Strategy Engine",
+    "action": "Evaluating strategy",
+    "icon": "market",
+    "status": "ready",
+    "scope": "SMA crossover ledger with win rate, expectancy, exposure and equity curve.",
+    "routes": [
+      "analysis.strategy"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "market-data",
+    "name": "Market Data Engine",
+    "action": "Validating market data",
+    "icon": "memory",
+    "status": "ready",
+    "scope": "OHLC containment, timestamp order, spacing, duplicates, flat bars and three-sigma outliers on local candles.",
+    "routes": [
+      "analysis.dataQuality"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 1,
+    "audit_status": "PARTIAL EVIDENCE",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "extension",
+    "name": "Extension Engine",
+    "action": "Discovering extensions",
+    "icon": "plug",
+    "status": "ready",
+    "scope": "Registered tools, permission classes, skills and engines; no executable plugins.",
+    "routes": [
+      "agent.extensions"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "host-adapter",
+    "name": "Host Adapter Engine",
+    "action": "Inspecting host adapter",
+    "icon": "plug",
+    "status": "ready",
+    "scope": "Chart identity, capability list, data kind, granted permission flags and tool counts read from the adapter attached to this session; a second host is never connected here.",
+    "routes": [
+      "agent.adapter"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "component",
+    "name": "Component Engine",
+    "action": "Rendering component",
+    "icon": "layout",
+    "status": "ready",
+    "scope": "Existing safe component renderer for whitelisted blocks.",
+    "routes": [
+      "agent.component"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "testing",
+    "name": "Testing Engine",
+    "action": "Inspecting test evidence",
+    "icon": "flask",
+    "status": "ready",
+    "scope": "Seven named suites (chart, analysis, knowledge, events, agent, sdk, storage) execute read-only cases against the live runtime and report per-case pass, duration and failure reason; provider inference and chart mutations are outside its boundary.",
+    "routes": [
+      "agent.testing"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "transaction",
+    "name": "Transaction Engine",
+    "action": "Inspecting checkpoints",
+    "icon": "history",
+    "status": "ready",
+    "scope": "Key-level diff of locally captured layout checkpoints; no restore or replay.",
+    "routes": [
+      "agent.transactions"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  },
+  {
+    "id": "resource",
+    "name": "Resource Engine",
+    "action": "Measuring runtime resources",
+    "icon": "activity",
+    "status": "ready",
+    "scope": "Recorded per-tool timings, state counts and browser heap estimate for this request.",
+    "routes": [
+      "agent.resources"
+    ],
+    "route_count": 1,
+    "direct_pass_routes": 0,
+    "audit_status": "NOT ACCEPTED / NO DIRECT TEST",
+    "notes": "Declared scope is not production acceptance; provider, persistent storage and host parity not verified."
+  }
+]

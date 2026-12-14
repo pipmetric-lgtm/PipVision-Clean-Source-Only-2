@@ -1,0 +1,14 @@
+{
+  "name": "pipvision-clean-start",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "verify:bundle": "node tools/verify-bundle.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

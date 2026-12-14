@@ -1,0 +1,457 @@
+[
+  {
+    "file": "pipmetric-pipvision-obsidian-official-defaults(3).html",
+    "scripts": [
+      {
+        "index": 0,
+        "id": "pipvision-sdk-core",
+        "line": 1398,
+        "sha256": "fc34ca3911fc8db1a09e387eeea8d60aeea38965f1bed5a050285078eebd69a8",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 1,
+        "id": null,
+        "line": 2279,
+        "sha256": "3f763921a5bc1de786295db82953e6d0d057bb67c4f3f1a0c8902b0bdde8ffc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 2,
+        "id": null,
+        "line": 2940,
+        "sha256": "bbdca92c57b1cc1fb6513134afebb769938a5cc3f6bd10c0ed2d492bf6744111",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 3,
+        "id": "pipvision-sdk-runtime",
+        "line": 8211,
+        "sha256": "d4bc6ed3f9a801dd5659b570190349e2afef843b63d4ba160f905d6cd47e1128",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 4,
+        "id": "pm-top-module",
+        "line": 8219,
+        "sha256": "61fc5fbe1d65acd7ee28589fd8cb7e4407719574fca409803a7aa533d5e864d4",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 5,
+        "id": "pm-reference-footer-module",
+        "line": 8570,
+        "sha256": "52b4016f38f84606a7e6f0549200cb774962b96d2d1d9d5f0b6bf2455b13b925",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 6,
+        "id": "pm-chart-navigation-hover",
+        "line": 8584,
+        "sha256": "ade7b09cf3d5f64612bda78656536b6abf480dea6655ba1112848dc078409d86",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 7,
+        "id": "pm-original-chart-header-adapter",
+        "line": 8615,
+        "sha256": "2f89df031163a421c3029ac46c240e950c8f619af1f479aec44de56a9a9a3065",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 8,
+        "id": "pm-quote-side-controller",
+        "line": 8627,
+        "sha256": "793029423d2ea3c3af98e0e117951623488201579a8d00cf9462b1345a659e09",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 9,
+        "id": "pm-pipvision-composer-controller",
+        "line": 8643,
+        "sha256": "78df8cb8abd7e4b96366058389e8ac390b17c94302a9846d65fc762ef3aed2a1",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 10,
+        "id": "pm-indicator-animation-module",
+        "line": 9151,
+        "sha256": "053c64e3420b60973f004d120893dd4b26aefef0f594b5d74d616e7191e6bb62",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 11,
+        "id": "pm-chart-type-motion-module",
+        "line": 9210,
+        "sha256": "445cdb7022f270f1dd528e042060be4003de85e29fd258b8a5919d73be2636c9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 12,
+        "id": "pm-settings-icon-motion",
+        "line": 9732,
+        "sha256": "32f0f39208282c1b605888ba26fc197d402a76982e2ddfb0a286cda70dfce21f",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 13,
+        "id": "pm-layout-icon-motion",
+        "line": 9777,
+        "sha256": "35c4a697e41ebbdde1f4261e07c36b7452746f0e4ce8dbe65f3161fca558abc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 14,
+        "id": "pm-multi-layout-module",
+        "line": 9831,
+        "sha256": "d0d1b2d1ab71f184c6251af837aad01f1687fe2665607cdee6b6a2d6130be408",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 15,
+        "id": "pm-fullscreen-toolbar-reveal",
+        "line": 9903,
+        "sha256": "8c1a610c31bd2e3a8baf62f3a0e234a5e0d7994ec5c3edea10ac4aebc09553d7",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 16,
+        "id": "pm-replay-ui",
+        "line": 9993,
+        "sha256": "b9d8639f18a3dd4748ffbb79ade4124c357ac60b751311bd50767b0b53f00593",
+        "syntax_ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "file": "PipVision-Agent-Standalone.html",
+    "scripts": [
+      {
+        "index": 0,
+        "id": "pipvision-sdk-core",
+        "line": 1398,
+        "sha256": "fc34ca3911fc8db1a09e387eeea8d60aeea38965f1bed5a050285078eebd69a8",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 1,
+        "id": "pv-standalone-mode",
+        "line": 2224,
+        "sha256": "f89ad203ae80875ef49893b899c9a18a8dd6a81b6bf104e3e5aff282a697954c",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 2,
+        "id": null,
+        "line": 2304,
+        "sha256": "3f763921a5bc1de786295db82953e6d0d057bb67c4f3f1a0c8902b0bdde8ffc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 3,
+        "id": null,
+        "line": 2965,
+        "sha256": "bbdca92c57b1cc1fb6513134afebb769938a5cc3f6bd10c0ed2d492bf6744111",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 4,
+        "id": "pipvision-sdk-runtime",
+        "line": 8236,
+        "sha256": "d4bc6ed3f9a801dd5659b570190349e2afef843b63d4ba160f905d6cd47e1128",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 5,
+        "id": "pm-top-module",
+        "line": 8244,
+        "sha256": "61fc5fbe1d65acd7ee28589fd8cb7e4407719574fca409803a7aa533d5e864d4",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 6,
+        "id": "pm-reference-footer-module",
+        "line": 8595,
+        "sha256": "52b4016f38f84606a7e6f0549200cb774962b96d2d1d9d5f0b6bf2455b13b925",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 7,
+        "id": "pm-chart-navigation-hover",
+        "line": 8609,
+        "sha256": "ade7b09cf3d5f64612bda78656536b6abf480dea6655ba1112848dc078409d86",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 8,
+        "id": "pm-original-chart-header-adapter",
+        "line": 8640,
+        "sha256": "2f89df031163a421c3029ac46c240e950c8f619af1f479aec44de56a9a9a3065",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 9,
+        "id": "pm-quote-side-controller",
+        "line": 8652,
+        "sha256": "793029423d2ea3c3af98e0e117951623488201579a8d00cf9462b1345a659e09",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 10,
+        "id": "pm-pipvision-composer-controller",
+        "line": 8668,
+        "sha256": "78df8cb8abd7e4b96366058389e8ac390b17c94302a9846d65fc762ef3aed2a1",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 11,
+        "id": "pm-indicator-animation-module",
+        "line": 9176,
+        "sha256": "053c64e3420b60973f004d120893dd4b26aefef0f594b5d74d616e7191e6bb62",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 12,
+        "id": "pm-chart-type-motion-module",
+        "line": 9235,
+        "sha256": "445cdb7022f270f1dd528e042060be4003de85e29fd258b8a5919d73be2636c9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 13,
+        "id": "pm-settings-icon-motion",
+        "line": 9757,
+        "sha256": "32f0f39208282c1b605888ba26fc197d402a76982e2ddfb0a286cda70dfce21f",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 14,
+        "id": "pm-layout-icon-motion",
+        "line": 9802,
+        "sha256": "35c4a697e41ebbdde1f4261e07c36b7452746f0e4ce8dbe65f3161fca558abc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 15,
+        "id": "pm-multi-layout-module",
+        "line": 9856,
+        "sha256": "d0d1b2d1ab71f184c6251af837aad01f1687fe2665607cdee6b6a2d6130be408",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 16,
+        "id": "pm-fullscreen-toolbar-reveal",
+        "line": 9928,
+        "sha256": "8c1a610c31bd2e3a8baf62f3a0e234a5e0d7994ec5c3edea10ac4aebc09553d7",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 17,
+        "id": "pm-replay-ui",
+        "line": 10018,
+        "sha256": "b9d8639f18a3dd4748ffbb79ade4124c357ac60b751311bd50767b0b53f00593",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 18,
+        "id": "pv-standalone-bootstrap",
+        "line": 10102,
+        "sha256": "77775d66127dda1d165594e8e212de3a27918e071500aa580afaba08d9fd5ba1",
+        "syntax_ok": true,
+        "error": null
+      }
+    ]
+  },
+  {
+    "file": "PipVision-Live-Execution.html",
+    "scripts": [
+      {
+        "index": 0,
+        "id": "pipvision-sdk-core",
+        "line": 1398,
+        "sha256": "fc34ca3911fc8db1a09e387eeea8d60aeea38965f1bed5a050285078eebd69a8",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 1,
+        "id": "pv-standalone-mode",
+        "line": 2224,
+        "sha256": "86e22a08e537e70db6ee3d000226af53cd483afebbf28242a22fd0ee1c03836d",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 2,
+        "id": null,
+        "line": 2304,
+        "sha256": "3f763921a5bc1de786295db82953e6d0d057bb67c4f3f1a0c8902b0bdde8ffc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 3,
+        "id": null,
+        "line": 2965,
+        "sha256": "02e4da326ffc22170681fc7910760e89f05eea9e76a584fca8ef259d739c91d3",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 4,
+        "id": "pipvision-sdk-runtime",
+        "line": 8240,
+        "sha256": "d4bc6ed3f9a801dd5659b570190349e2afef843b63d4ba160f905d6cd47e1128",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 5,
+        "id": "pm-top-module",
+        "line": 8248,
+        "sha256": "61fc5fbe1d65acd7ee28589fd8cb7e4407719574fca409803a7aa533d5e864d4",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 6,
+        "id": "pm-reference-footer-module",
+        "line": 8599,
+        "sha256": "52b4016f38f84606a7e6f0549200cb774962b96d2d1d9d5f0b6bf2455b13b925",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 7,
+        "id": "pm-chart-navigation-hover",
+        "line": 8613,
+        "sha256": "ade7b09cf3d5f64612bda78656536b6abf480dea6655ba1112848dc078409d86",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 8,
+        "id": "pm-original-chart-header-adapter",
+        "line": 8644,
+        "sha256": "2f89df031163a421c3029ac46c240e950c8f619af1f479aec44de56a9a9a3065",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 9,
+        "id": "pm-quote-side-controller",
+        "line": 8656,
+        "sha256": "793029423d2ea3c3af98e0e117951623488201579a8d00cf9462b1345a659e09",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 10,
+        "id": "pm-pipvision-composer-controller",
+        "line": 8672,
+        "sha256": "cc8cdfc75e7e256e535fe7a43ef85af10d664aedf04d0814d0ee74fb0f68fd3f",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 11,
+        "id": "pm-indicator-animation-module",
+        "line": 9180,
+        "sha256": "053c64e3420b60973f004d120893dd4b26aefef0f594b5d74d616e7191e6bb62",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 12,
+        "id": "pm-chart-type-motion-module",
+        "line": 9239,
+        "sha256": "445cdb7022f270f1dd528e042060be4003de85e29fd258b8a5919d73be2636c9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 13,
+        "id": "pm-settings-icon-motion",
+        "line": 9761,
+        "sha256": "32f0f39208282c1b605888ba26fc197d402a76982e2ddfb0a286cda70dfce21f",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 14,
+        "id": "pm-layout-icon-motion",
+        "line": 9806,
+        "sha256": "35c4a697e41ebbdde1f4261e07c36b7452746f0e4ce8dbe65f3161fca558abc9",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 15,
+        "id": "pm-multi-layout-module",
+        "line": 9860,
+        "sha256": "d0d1b2d1ab71f184c6251af837aad01f1687fe2665607cdee6b6a2d6130be408",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 16,
+        "id": "pm-fullscreen-toolbar-reveal",
+        "line": 9932,
+        "sha256": "8c1a610c31bd2e3a8baf62f3a0e234a5e0d7994ec5c3edea10ac4aebc09553d7",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 17,
+        "id": "pm-replay-ui",
+        "line": 10022,
+        "sha256": "b9d8639f18a3dd4748ffbb79ade4124c357ac60b751311bd50767b0b53f00593",
+        "syntax_ok": true,
+        "error": null
+      },
+      {
+        "index": 18,
+        "id": "pv-standalone-bootstrap",
+        "line": 10106,
+        "sha256": "be785bf25fc1d8e4c0e1b429a60b0b2f550cb36abd50b69b71d196724c786b54",
+        "syntax_ok": true,
+        "error": null
+      }
+    ]
+  }
+]

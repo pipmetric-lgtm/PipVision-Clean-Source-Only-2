@@ -1,0 +1,1 @@
+Historical source audit reference only. These files may contain counts, paths, line locations, or status labels from earlier inspections; revalidate against the immutable original. They are not current test evidence, implementation, or accepted gates. No previous modified build is a production baseline.
